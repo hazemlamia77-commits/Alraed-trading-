@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة إدارة العملاء | RAED TRADING</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/crm.css?v=1">
+</head>
+<body>
+<main class="shell">
+  <section class="auth-card" id="authCard">
+    <a class="back-link" href="index.html">← <span>العودة إلى المتجر</span></a>
+    <img class="auth-logo" src="assets/logo.jpg" alt="RAED TRADING">
+    <p class="eyebrow">RAED TRADING · PRIVATE</p>
+    <h1 id="authTitle">تسجيل الدخول</h1>
+    <p class="auth-copy" id="authCopy">لوحة إدارة العملاء واستفسارات الجملة.</p>
+    <form id="authForm" autocomplete="on">
+      <label>اسم المستخدم<input id="authUser" name="username" autocomplete="username" required maxlength="40" placeholder="اسم المستخدم"></label>
+      <label>كلمة المرور<input id="authPass" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
+      <label id="confirmWrap" hidden>تأكيد كلمة المرور<input id="authConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور"></label>
+      <button class="primary wide" id="authSubmit" type="submit">تسجيل الدخول</button>
+      <p class="auth-error" id="authError" role="alert"></p>
+    </form>
+    <p class="security-note"><span>🔒</span> بيانات هذا النموذج الأولي تُحفظ محلياً في هذا المتصفح فقط. لا تستخدمه لحفظ بيانات عملاء حقيقية قبل ربطه بخادم آمن.</p>
+  </section>
+
+  <section class="crm-app" id="crmApp" hidden>
+    <header class="top-head">
+      <a class="brand" href="index.html"><img src="assets/logo.jpg" alt=""><span><b>RAED TRADING</b><small>إدارة علاقات العملاء</small></span></a>
+      <div class="head-actions"><span class="user-pill"><i></i><span id="signedUser"></span></span><button class="ghost" id="logoutBtn">تسجيل الخروج</button></div>
+    </header>
+    <section class="welcome-row">
+      <div><p class="eyebrow">إدارة المبيعات · CRM</p><h1>مساحة العمل</h1><p class="muted">تابع العملاء المحتملين واستفسارات تجار الجملة في مكان واحد.</p></div>
+      <button class="primary" id="addLeadBtn">＋ <span>إضافة عميل / استفسار</span></button>
+    </section>
+    <section class="stats" aria-label="مؤشرات العملاء">
+      <article class="stat-card"><span class="stat-icon">◎</span><span class="stat-label">إجمالي السجلات</span><strong id="statTotal">0</strong><small>كل العملاء والاستفسارات</small></article>
+      <article class="stat-card"><span class="stat-icon gold">◷</span><span class="stat-label">بحاجة للمتابعة</span><strong id="statFollow">0</strong><small>جديد أو تم التواصل</small></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">طلبات مؤكدة</span><strong id="statWon">0</strong><small>تم تأكيدها</small></article>
+      <article class="stat-card"><span class="stat-icon blue">＄</span><span class="stat-label">قيمة الطلبات المؤكدة</span><strong id="statValue">$0</strong><small>قيمة تقديرية بالدولار</small></article>
+    </section>
+    <section class="workspace">
+      <div class="section-head"><div><h2>العملاء والاستفسارات</h2><p class="muted">سجل محادثاتك التجارية ومواعيد المتابعة.</p></div><button class="outline" id="exportBtn">↓ <span>تصدير CSV</span></button></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="searchBox" type="search" placeholder="ابحث بالاسم أو الهاتف أو المنطقة…"></label><select id="statusFilter" aria-label="تصفية الحالة"><option value="all">كل الحالات</option><option value="جديد">جديد</option><option value="تم التواصل">تم التواصل</option><option value="مهتم">مهتم</option><option value="طلب مؤكد">طلب مؤكد</option><option value="غير مهتم">غير مهتم</option></select><span class="result-total" id="resultTotal">0 سجل</span></div>
+      <div class="table-wrap"><table><thead><tr><th>العميل / المتجر</th><th>الهاتف والمنطقة</th><th>نوع الاهتمام</th><th>الحالة</th><th>قيمة تقديرية</th><th>آخر تحديث</th><th>إجراءات</th></tr></thead><tbody id="leadRows"></tbody></table><div class="empty" id="emptyMsg"><span>✦</span><b>لا توجد سجلات بعد</b><small>أضف أول عميل أو استفسار لتبدأ المتابعة.</small><button class="primary" id="emptyAdd">إضافة سجل</button></div></div>
+    </section>
+    <footer class="crm-foot"><span>RAED TRADING · PRIVATE WORKSPACE</span><a href="index.html">العودة إلى المتجر</a></footer>
+  </section>
+</main>
+
+<dialog id="leadDialog">
+  <form id="leadForm" class="lead-form">
+    <div class="dialog-head"><div><p class="eyebrow">قاعدة العملاء</p><h2 id="formTitle">إضافة سجل جديد</h2></div><button type="button" class="icon-btn" id="dialogClose" aria-label="إغلاق">×</button></div>
+    <input id="leadId" type="hidden">
+    <div class="form-grid">
+      <label>اسم العميل / المتجر *<input id="leadName" required maxlength="100" placeholder="مثال: سوبرماركت الأرز"></label>
+      <label>اسم جهة التواصل<input id="leadContact" maxlength="80" placeholder="الاسم الكامل"></label>
+      <label>رقم الهاتف / واتساب *<input id="leadPhone" required type="tel" maxlength="30" placeholder="+961 …"></label>
+      <label>المنطقة<input id="leadArea" maxlength="60" placeholder="بيروت، طرابلس…"></label>
+      <label>نوع الاهتمام<select id="leadType"><option>استفسار عام</option><option>شوكولا</option><option>بريتزل ووجبات خفيفة</option><option>مارشميلو وحلويات</option><option>طلب جملة</option><option>توزيع / شراكة</option></select></label>
+      <label>الحالة<select id="leadStatus"><option>جديد</option><option>تم التواصل</option><option>مهتم</option><option>طلب مؤكد</option><option>غير مهتم</option></select></label>
+      <label>القيمة التقديرية (USD)<input id="leadValue" type="number" min="0" step="0.01" placeholder="0"></label>
+      <label>موعد المتابعة<input id="leadFollowup" type="date"></label>
+      <label class="full">ملاحظات<textarea id="leadNotes" rows="3" maxlength="1000" placeholder="المنتجات المطلوبة، الكميات، تفاصيل التواصل…"></textarea></label>
+    </div>
+    <div class="dialog-actions"><button class="outline" type="button" id="cancelLead">إلغاء</button><button class="primary" type="submit">حفظ السجل</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/crm.js?v=1"></script>
+</body>
+</html>
