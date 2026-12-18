@@ -419,16 +419,16 @@ h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
   .hcard{width:190px;padding:1rem}
 }
 @media(max-width:860px){
-  .nav-links{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,80vw);background:#fff;flex-direction:column;padding:6rem 2rem 2rem;gap:1.2rem;transform:translateX(-105%);transition:transform .4s;box-shadow:var(--shadow);z-index:960}
+  .nav-links{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,80vw);background:#fff;flex-direction:column;padding:6rem 2rem 2rem;gap:1.2rem;transform:translateX(-105%);visibility:hidden;transition:transform .4s,visibility .4s;box-shadow:var(--shadow);z-index:960}
   [dir="rtl"] .nav-links{transform:translateX(105%)}
   /* backdrop-filter on the header would trap the fixed menu inside the header box */
   #navbar{backdrop-filter:none;background:var(--paper)}
-  .nav-links.open{transform:none}
+  .nav-links.open{transform:none;visibility:visible}
   .burger{display:grid}
   .cat-layout{grid-template-columns:1fr}
-  .filters{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(320px,86vw);z-index:985;overflow-y:auto;transform:translateX(105%);transition:transform .4s;border-radius:0}
+  .filters{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(320px,86vw);z-index:985;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .4s,visibility .4s;border-radius:0}
   [dir="ltr"] .filters{transform:translateX(-105%)}
-  .filters.open{transform:none}
+  .filters.open{transform:none;visibility:visible}
   .filters-toggle{display:inline-flex}
   .filters-close{display:grid}
   .about-in,.contact-in{grid-template-columns:1fr}
