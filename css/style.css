@@ -332,6 +332,8 @@ h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
 .footer-col a:hover{color:var(--gold-2);transform:translateX(-4px)}
 [dir="ltr"] .footer-col a:hover{transform:translateX(4px)}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:1.2rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+.staff-entry{opacity:.12;font-size:10px;line-height:1;padding:4px 8px;border-radius:50%;transition:opacity .2s,color .2s}
+.staff-entry:hover,.staff-entry:focus-visible{opacity:.85;color:var(--gold-2);outline:1px solid rgba(201,162,75,.45)}
 
 /* ---------- Floating WhatsApp ---------- */
 .wa-float{position:fixed;bottom:22px;inset-inline-end:22px;z-index:950;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(18,140,75,.45);transition:transform .3s}
