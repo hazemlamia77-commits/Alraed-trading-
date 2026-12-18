@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
-<body>
+<body data-page="home">
 
 <!-- ===== Preloader ===== -->
 <div id="preloader" aria-hidden="true">
@@ -44,7 +44,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#home" data-i18n="nav_home">الرئيسية</a>
       <a href="#brands" data-i18n="nav_brands">علاماتنا</a>
-      <a href="#catalog" data-i18n="nav_catalog">الكتالوج</a>
+      <a href="catalog.html" data-i18n="nav_catalog">الكتالوج</a>
       <a href="#why" data-i18n="nav_why">لماذا الرائد</a>
       <a href="#how" data-i18n="nav_how">طريقة الطلب</a>
       <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
@@ -77,7 +77,7 @@
       </h1>
       <p class="hero-sub reveal" data-i18n="hero_sub">وكيل معتمد لعلامات عالمية: BONO • MIXY PRETZELS • MARSHZONE • TOPS • DIPPO — كتالوج جملة احترافي بأسعار المنافسين وتوصيل سريع لكل لبنان.</p>
       <div class="hero-ctas reveal">
-        <a href="#catalog" class="btn btn-gold magnetic"><span data-i18n="hero_cta1">تصفّح الكتالوج</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+        <a href="catalog.html" class="btn btn-gold magnetic"><span data-i18n="hero_cta1">تصفّح الكتالوج</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
         <a href="#" class="btn btn-ghost magnetic wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg><span data-i18n="hero_cta2">اطلب عبر واتساب</span></a>
       </div>
       <div class="hero-stats reveal">
@@ -128,7 +128,7 @@
         <li data-i18n="about_li3">مصادر موثوقة من مصر وأوروبا</li>
         <li data-i18n="about_li4">أسعار جملة خاصة للتجار والسوبرماركتات</li>
       </ul>
-      <a href="#catalog" class="btn btn-dark magnetic reveal"><span data-i18n="about_cta">اكتشف منتجاتنا</span></a>
+      <a href="catalog.html" class="btn btn-dark magnetic reveal"><span data-i18n="about_cta">اكتشف منتجاتنا</span></a>
     </div>
   </div>
 </section>
@@ -150,85 +150,25 @@
   </div>
 </section>
 
-<!-- ===== Catalog ===== -->
-<section class="catalog" id="catalog">
+<!-- ===== Featured products ===== -->
+<section class="catalog featured" id="catalog">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="sec-badge" data-i18n="cat_badge">كتالوج الجملة</span>
-      <h2 data-i18n="cat_title">تصفّح المنتجات… <em>واطلب بضغطة زر</em></h2>
-      <p data-i18n="cat_sub">فلترة متقدمة حسب العلامة والفئة والسعر — أضف ما يعجبك إلى سلة الاستفسار وأرسلها واتساب.</p>
+      <span class="sec-badge" data-i18n="feat_badge">منتجات مميزة</span>
+      <h2 data-i18n="feat_title">الأكثر مبيعاً… <em>مختاراتنا لكم</em></h2>
+      <p data-i18n="feat_sub">أفضل المنتجات طلباً من تجارنا في كل لبنان — والكتالوج الكامل بانتظارك.</p>
     </div>
 
-    <div class="cat-layout">
-      <!-- Filters -->
-      <aside class="filters" id="filters">
-        <div class="filters-head">
-          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-i18n="filters_title">الفلاتر</span></h3>
-          <div style="display:flex;gap:.5rem;align-items:center">
-            <button class="clear-btn" id="clearFilters" data-i18n="f_clear">مسح الكل</button>
-            <button class="filters-close" id="filtersClose" aria-label="إغلاق الفلاتر">✕</button>
-          </div>
-        </div>
+    <div class="products-grid" id="productsGrid"></div>
 
-        <div class="f-group">
-          <h4 data-i18n="f_brand">العلامة التجارية</h4>
-          <div class="chip-col" id="brandFilters"></div>
-        </div>
-
-        <div class="f-group">
-          <h4 data-i18n="f_cat">الفئة</h4>
-          <div class="chip-wrap" id="catFilters"></div>
-        </div>
-
-        <div class="f-group">
-          <h4 data-i18n="f_price">نطاق السعر (USD)</h4>
-          <div class="range-wrap">
-            <div class="range-track"><div class="range-fill" id="rangeFill"></div></div>
-            <input type="range" id="priceMin" min="0" max="60" step="1" value="0" aria-label="min price">
-            <input type="range" id="priceMax" min="0" max="60" step="1" value="60" aria-label="max price">
-          </div>
-          <div class="range-vals"><span id="priceMinVal">$0</span><span id="priceMaxVal">$60</span></div>
-        </div>
-
-        <div class="f-group switch-row">
-          <span data-i18n="f_stock">المتوفر فقط</span>
-          <label class="switch"><input type="checkbox" id="stockOnly"><span></span></label>
-        </div>
-      </aside>
-
-      <!-- Products -->
-      <div class="products-col">
-        <div class="toolbar reveal">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            <input type="search" id="searchInput" data-i18n-ph="search_ph" placeholder="ابحث عن منتج… (مثال: شوكولا، TOPS)">
-          </div>
-          <select id="sortSelect" aria-label="ترتيب">
-            <option value="featured" data-i18n="sort_featured">الأكثر تميزاً</option>
-            <option value="price-asc" data-i18n="sort_price_asc">السعر: من الأقل</option>
-            <option value="price-desc" data-i18n="sort_price_desc">السعر: من الأعلى</option>
-            <option value="rating" data-i18n="sort_rating">الأعلى تقييماً</option>
-            <option value="name" data-i18n="sort_name">الاسم أ–ي</option>
-          </select>
-          <div class="view-toggle">
-            <button id="viewGrid" class="active" aria-label="عرض شبكي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button>
-            <button id="viewList" aria-label="عرض قائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button>
-          </div>
-          <button class="filters-toggle" id="filtersToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-i18n="filters_title">الفلاتر</span></button>
-        </div>
-
-        <div class="active-chips" id="activeChips"></div>
-        <p class="results-count" id="resultsCount"></p>
-
-        <div class="products-grid" id="productsGrid"></div>
-
-        <div class="empty-state" id="emptyState" hidden>
-          <div class="empty-ico">🔍</div>
-          <h3 data-i18n="empty_title">لا توجد نتائج مطابقة</h3>
-          <p data-i18n="empty_sub">جرّب تعديل الفلاتر أو كلمة البحث.</p>
-          <button class="btn btn-dark" id="emptyReset" data-i18n="empty_reset">إعادة تعيين الفلاتر</button>
-        </div>
-      </div>
+    <div class="view-all-wrap reveal">
+      <a href="catalog.html" class="view-all-btn magnetic">
+        <span class="view-all-txt">
+          <strong data-i18n="view_all">عرض الكتالوج الكامل</strong>
+          <small data-i18n="view_all_sub">15+ منتجاً • فلترة متقدمة • أسعار الجملة</small>
+        </span>
+        <span class="view-all-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5m6-7-7 7 7 7"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -240,7 +180,7 @@
     <span class="sec-badge light" data-i18n="season_badge">تشكيلة موسمية</span>
     <h2 data-i18n="season_title">حلويات الأعياد والمناسبات… <em>جاهزة لرفوفكم</em></h2>
     <p data-i18n="season_sub">تشكيلات خاصة للعيد والكريسماس والمناسبات — كميات محدودة، احجز طلبك مبكراً.</p>
-    <a href="#catalog" class="btn btn-gold magnetic" data-filter-season><span data-i18n="season_cta">اكتشف التشكيلة</span></a>
+    <a href="catalog.html?seasonal=1" class="btn btn-gold magnetic"><span data-i18n="season_cta">اكتشف التشكيلة</span></a>
   </div>
 </section>
 
@@ -321,7 +261,7 @@
     <div class="footer-col">
       <h4 data-i18n="footer_links">روابط سريعة</h4>
       <a href="#home" data-i18n="nav_home">الرئيسية</a>
-      <a href="#catalog" data-i18n="nav_catalog">الكتالوج</a>
+      <a href="catalog.html" data-i18n="nav_catalog">الكتالوج</a>
       <a href="#why" data-i18n="nav_why">لماذا الرائد</a>
       <a href="#how" data-i18n="nav_how">طريقة الطلب</a>
     </div>
@@ -377,6 +317,6 @@
 
 <div class="toasts" id="toasts"></div>
 
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

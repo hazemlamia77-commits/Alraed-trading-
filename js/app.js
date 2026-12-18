@@ -94,6 +94,7 @@ const I18N = {
     why2_t:'توصيل سريع', why2_d:'أسطول توزيع يغطي كل لبنان — طلبك يصلك خلال 24–48 ساعة.',
     why3_t:'أسعار الجملة', why3_d:'أسعار خاصة للتجار والسوبرماركتات مع عروض موسمية وخصومات كميات.',
     why4_t:'دعم دائم', why4_d:'فريق مبيعات يرد عليكم بسرعة عبر واتساب وإنستغرام — قبل البيع وبعده.',
+    feat_badge:'منتجات مميزة', feat_title:'الأكثر مبيعاً… <em>مختاراتنا لكم</em>', feat_sub:'أفضل المنتجات طلباً من تجارنا في كل لبنان — والكتالوج الكامل بانتظارك.', view_all:'عرض الكتالوج الكامل', view_all_sub:'15 منتجاً • فلترة متقدمة • أسعار الجملة', back_home:'العودة للرئيسية',
     cat_badge:'كتالوج الجملة', cat_title:'تصفّح المنتجات… <em>واطلب بضغطة زر</em>', cat_sub:'فلترة متقدمة حسب العلامة والفئة والسعر — أضف ما يعجبك إلى سلة الاستفسار وأرسلها واتساب.',
     filters_title:'الفلاتر', f_clear:'مسح الكل', f_brand:'العلامة التجارية', f_cat:'الفئة', f_price:'نطاق السعر (USD)', f_stock:'المتوفر فقط',
     search_ph:'ابحث عن منتج… (مثال: شوكولا، TOPS)',
@@ -146,6 +147,7 @@ const I18N = {
     why2_t:'Fast Delivery', why2_d:'A distribution fleet covering all of Lebanon — your order arrives within 24–48 hours.',
     why3_t:'Wholesale Prices', why3_d:'Special prices for traders and supermarkets with seasonal offers and quantity discounts.',
     why4_t:'Always-on Support', why4_d:'A sales team that replies fast on WhatsApp and Instagram — before and after the sale.',
+    feat_badge:'Featured Products', feat_title:'Best sellers… <em>our picks for you</em>', feat_sub:'Our retailers’ most requested products across Lebanon — explore the full catalog.', view_all:'Explore the Full Catalog', view_all_sub:'15 products • Advanced filters • Wholesale prices', back_home:'Back to Home',
     cat_badge:'Wholesale Catalog', cat_title:'Browse products… <em>order in one click</em>', cat_sub:'Advanced filtering by brand, category and price — add what you like to the inquiry cart and send it via WhatsApp.',
     filters_title:'Filters', f_clear:'Clear all', f_brand:'Brand', f_cat:'Category', f_price:'Price range (USD)', f_stock:'In stock only',
     search_ph:'Search a product… (e.g. chocolate, TOPS)',
@@ -181,11 +183,14 @@ const I18N = {
   }
 };
 
+/* ---------------- Page mode: 'home' (featured 6) or 'catalog' (full + filters) ---------------- */
+const PAGE = document.body.dataset.page || 'home';
+
 /* ---------------- State ---------------- */
 const state = {
   lang: 'ar',
   search: '', brands: new Set(), cats: new Set(),
-  min: 0, max: 60, stockOnly: false, seasonalOnly: false,
+  min: 0, max: 60, stockOnly: false, seasonalOnly: PAGE === 'catalog' && new URLSearchParams(location.search).get('seasonal') === '1',
   sort: 'featured', view: 'grid',
   cart: new Map(JSON.parse(localStorage.getItem('raed_cart') || '[]')),
 };
@@ -234,12 +239,15 @@ const badgeHTML = p => p.badge ? `<span class="p-badge ${p.badge}">${t('badge_' 
 
 /* ---------------- Render: Marquee ---------------- */
 function renderMarquee() {
+  const track = $('#marqueeTrack');
+  if (!track) return;
   const items = BRANDS.map(b => `<span class="mq-item"><i></i>${b.name}<small>${b.ar}</small></span>`).join('');
-  $('#marqueeTrack').innerHTML = items + items;
+  track.innerHTML = items + items;
 }
 
 /* ---------------- Render: Filters ---------------- */
 function renderFilters() {
+  if (!$('#brandFilters')) return; // home page has no filter panel
   $('#brandFilters').innerHTML = BRANDS.map(b => {
     const n = PRODUCTS.filter(p => p.brand === b.name).length;
     return `<button class="chip ${state.brands.has(b.name) ? 'active' : ''}" data-brand="${b.name}"><span class="dot" style="background:${b.c1}"></span>${b.name}<span class="cnt">${n}</span></button>`;
@@ -278,8 +286,12 @@ function getFiltered() {
 }
 
 function renderProducts() {
-  const list = getFiltered();
+  // Home page: show only the 6 best-rated featured products. Catalog page: full filtered list.
+  const list = PAGE === 'home'
+    ? [...PRODUCTS].sort((a, b) => b.rating - a.rating).slice(0, 6)
+    : getFiltered();
   const grid = $('#productsGrid');
+  if (!grid) return;
   grid.className = 'products-grid' + (state.view === 'list' ? ' list' : '');
   grid.innerHTML = list.map((p, i) => {
     const b = brandOf(p.brand);
@@ -302,8 +314,8 @@ function renderProducts() {
       </div>
     </article>`;
   }).join('');
-  $('#emptyState').hidden = list.length > 0;
-  $('#resultsCount').textContent = t('results')(list.length);
+  if ($('#emptyState')) $('#emptyState').hidden = list.length > 0;
+  if ($('#resultsCount')) $('#resultsCount').textContent = t('results')(list.length);
   renderChips();
   $$('#productsGrid [data-add]').forEach(btn => btn.onclick = () => addToCart(+btn.dataset.add, 1));
   $$('#productsGrid [data-qv]').forEach(btn => btn.onclick = () => openModal(+btn.dataset.qv));
@@ -311,6 +323,7 @@ function renderProducts() {
 }
 
 function renderChips() {
+  if (!$('#activeChips')) return;
   const chips = [];
   state.brands.forEach(v => chips.push({ label: v, clear: () => state.brands.delete(v) }));
   state.cats.forEach(v => chips.push({ label: catName(v), clear: () => state.cats.delete(v) }));
@@ -336,6 +349,7 @@ function resetPrice() {
 
 /* ---------------- Price range ---------------- */
 function syncRangeUI() {
+  if (!$('#priceMin') || !$('#priceMax')) return;
   const lo = +$('#priceMin').value, hi = +$('#priceMax').value;
   state.min = lo; state.max = hi;
   $('#priceMinVal').textContent = '$' + lo; $('#priceMaxVal').textContent = '$' + hi;
@@ -447,6 +461,7 @@ const INSTA_POSTS = [
   { url: 'https://instagram.com/p/DguGbGfTj9Y', brand: 'BONO', capAr: 'الجودة إلها قيمتها، ولما تختاروا Bono بتكونوا عم تختاروا جودة بتستاهل! 🍫', capEn: 'Quality has its value — when you choose Bono, you choose quality worth it! 🍫', likes: '35' },
 ];
 function renderInsta() {
+  if (!$('#instaGrid')) return;
   $('#instaGrid').innerHTML = INSTA_POSTS.map(p => `
     <a class="ig-card reveal" href="${p.url}" target="_blank" rel="noopener">
       <div class="ig-fallback">${p.brand}</div>
@@ -546,7 +561,7 @@ function init() {
   renderProducts();
   renderCart();
   renderInsta();
-  initRange();
+  if (PAGE === 'catalog') initRange();
   attachTilt($$('.tilt'));
   observeReveals();
   $$('.count').forEach(el => countIO.observe(el));
@@ -556,23 +571,25 @@ function init() {
   // stagger reveal delays inside grids
   $$('.why-grid .reveal, .testi-grid .reveal, .how-grid .reveal').forEach((el, i) => el.style.transitionDelay = (i % 4) * .1 + 's');
 
-  // search & sort & view
-  $('#searchInput').addEventListener('input', e => { state.search = e.target.value.trim(); renderProducts(); });
-  $('#sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderProducts(); });
-  $('#viewGrid').onclick = () => { state.view = 'grid'; $('#viewGrid').classList.add('active'); $('#viewList').classList.remove('active'); renderProducts(); };
-  $('#viewList').onclick = () => { state.view = 'list'; $('#viewList').classList.add('active'); $('#viewGrid').classList.remove('active'); renderProducts(); };
-  $('#stockOnly').addEventListener('change', e => { state.stockOnly = e.target.checked; renderProducts(); });
-  $('#clearFilters').onclick = resetFilters;
-  $('#emptyReset').onclick = resetFilters;
-  $('#filtersToggle').onclick = () => { $('#filters').classList.add('open'); $('#drawerOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; };
-  $('#filtersClose').onclick = () => { $('#filters').classList.remove('open'); $('#drawerOverlay').classList.remove('open'); document.body.style.overflow = ''; };
+  // Full-catalog controls are only rendered on catalog.html.
+  if (PAGE === 'catalog') {
+    $('#searchInput').addEventListener('input', e => { state.search = e.target.value.trim(); renderProducts(); });
+    $('#sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderProducts(); });
+    $('#viewGrid').onclick = () => { state.view = 'grid'; $('#viewGrid').classList.add('active'); $('#viewList').classList.remove('active'); renderProducts(); };
+    $('#viewList').onclick = () => { state.view = 'list'; $('#viewList').classList.add('active'); $('#viewGrid').classList.remove('active'); renderProducts(); };
+    $('#stockOnly').addEventListener('change', e => { state.stockOnly = e.target.checked; renderProducts(); });
+    $('#clearFilters').onclick = resetFilters;
+    $('#emptyReset').onclick = resetFilters;
+    $('#filtersToggle').onclick = () => { $('#filters').classList.add('open'); $('#drawerOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; };
+    $('#filtersClose').onclick = () => { $('#filters').classList.remove('open'); $('#drawerOverlay').classList.remove('open'); document.body.style.overflow = ''; };
+  }
 
   // seasonal CTA
   $$('[data-filter-season]').forEach(a => a.addEventListener('click', () => { state.seasonalOnly = true; renderProducts(); }));
 
   // cart drawer
   const openDrawer = () => { $('#cartDrawer').classList.add('open'); $('#drawerOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; };
-  const closeDrawer = () => { $('#cartDrawer').classList.remove('open'); $('#drawerOverlay').classList.remove('open'); $('#filters').classList.remove('open'); $('#navLinks').classList.remove('open'); $('#burger').classList.remove('open'); document.body.style.overflow = ''; };
+  const closeDrawer = () => { $('#cartDrawer').classList.remove('open'); $('#drawerOverlay').classList.remove('open'); if ($('#filters')) $('#filters').classList.remove('open'); $('#navLinks').classList.remove('open'); $('#burger').classList.remove('open'); document.body.style.overflow = ''; };
   $('#cartOpen').onclick = openDrawer;
   $('#cartClose').onclick = closeDrawer;
   $('#drawerOverlay').onclick = closeDrawer;

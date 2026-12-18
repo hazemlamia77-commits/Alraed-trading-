@@ -456,3 +456,23 @@ h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- Featured products / full catalog entry ---------- */
+.featured{padding-block:5.5rem}
+.featured .products-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;margin-inline:auto}
+.view-all-wrap{display:flex;justify-content:center;margin-top:2.6rem}
+.view-all-btn{display:flex;align-items:center;gap:1.2rem;min-width:min(440px,100%);padding:1rem 1.2rem 1rem 1rem;border:1px solid rgba(201,162,75,.55);border-radius:18px;background:linear-gradient(120deg,#15120d,#272015);color:#fff;box-shadow:0 14px 38px rgba(20,15,5,.16);transition:transform .3s,box-shadow .3s,border-color .3s}
+.view-all-btn:hover{transform:translateY(-4px);border-color:var(--gold-2);box-shadow:0 20px 44px rgba(20,15,5,.22)}
+.view-all-txt{display:grid;gap:.1rem;flex:1}
+.view-all-txt strong{font-size:1.05rem;color:var(--gold-2)}
+.view-all-txt small{font-size:.82rem;color:#d5cdbd}
+.view-all-arrow{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--gold),#a87f2e);transition:transform .3s}
+.view-all-arrow svg{width:21px;height:21px}
+[dir="rtl"] .view-all-arrow svg{transform:rotate(180deg)}
+.view-all-btn:hover .view-all-arrow{transform:translateX(-4px)}
+[dir="rtl"] .view-all-btn:hover .view-all-arrow{transform:translateX(4px)}
+.crumb{display:inline-flex;align-items:center;gap:.5rem;margin:1rem 0 2rem;color:var(--muted);font-weight:700;font-size:.9rem;transition:color .2s}
+.crumb:hover{color:var(--gold)}
+.crumb svg{width:18px;height:18px}
+@media(max-width:860px){.featured .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.featured{padding-block:3.5rem}.featured .products-grid{grid-template-columns:1fr}.view-all-wrap{margin-top:1.8rem}.view-all-btn{min-width:0;width:100%;gap:.8rem}.view-all-txt strong{font-size:.95rem}.view-all-txt small{font-size:.74rem}}
