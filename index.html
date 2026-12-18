@@ -89,10 +89,10 @@
     </div>
 
     <div class="hero-cards" id="heroCards" aria-hidden="true">
-      <div class="hcard tilt" data-depth="30" style="--c1:#5a2d0c;--c2:#c9a24b"><span class="hcard-brand">TOPS</span><span class="hcard-name" data-i18n="hc1">شوكولا بدون سكر مضاف</span><span class="hcard-tag">No Added Sugar</span></div>
-      <div class="hcard tilt" data-depth="46" style="--c1:#7a3b12;--c2:#e0a458"><span class="hcard-brand">BONO</span><span class="hcard-name" data-i18n="hc2">جودة بتستاهل</span><span class="hcard-tag">Premium</span></div>
-      <div class="hcard tilt" data-depth="38" style="--c1:#e07b24;--c2:#ffb347"><span class="hcard-brand">MIXY</span><span class="hcard-name" data-i18n="hc3">بريتزل مغطّى بالشوكولا</span><span class="hcard-tag">Pretzels</span></div>
-      <div class="hcard tilt" data-depth="54" style="--c1:#c25e8a;--c2:#f4a9c8"><span class="hcard-brand">MARSHZONE</span><span class="hcard-name" data-i18n="hc4">مارشميلو لكل المناسبات</span><span class="hcard-tag">Marshmallow</span></div>
+      <div class="hcard tilt" style="--c1:#5a2d0c;--c2:#c9a24b"><span class="hcard-brand">TOPS</span><span class="hcard-name" data-i18n="hc1">شوكولا بدون سكر مضاف</span><span class="hcard-tag">No Added Sugar</span></div>
+      <div class="hcard tilt" style="--c1:#7a3b12;--c2:#e0a458"><span class="hcard-brand">BONO</span><span class="hcard-name" data-i18n="hc2">جودة بتستاهل</span><span class="hcard-tag">Premium</span></div>
+      <div class="hcard tilt" style="--c1:#e07b24;--c2:#ffb347"><span class="hcard-brand">MIXY</span><span class="hcard-name" data-i18n="hc3">بريتزل مغطّى بالشوكولا</span><span class="hcard-tag">Pretzels</span></div>
+      <div class="hcard tilt" style="--c1:#c25e8a;--c2:#f4a9c8"><span class="hcard-brand">MARSHZONE</span><span class="hcard-name" data-i18n="hc4">مارشميلو لكل المناسبات</span><span class="hcard-tag">Marshmallow</span></div>
     </div>
   </div>
   <a href="#brands" class="scroll-hint" aria-label="مرّر للأسفل"><span></span></a>
@@ -164,7 +164,10 @@
       <aside class="filters reveal" id="filters">
         <div class="filters-head">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-i18n="filters_title">الفلاتر</span></h3>
-          <button class="clear-btn" id="clearFilters" data-i18n="f_clear">مسح الكل</button>
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <button class="clear-btn" id="clearFilters" data-i18n="f_clear">مسح الكل</button>
+            <button class="filters-close" id="filtersClose" aria-label="إغلاق الفلاتر">✕</button>
+          </div>
         </div>
 
         <div class="f-group">

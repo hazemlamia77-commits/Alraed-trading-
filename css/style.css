@@ -185,6 +185,8 @@ h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
 .filters-head svg{width:20px;height:20px;color:var(--gold)}
 .clear-btn{color:var(--gold);font-weight:800;font-size:.85rem}
 .clear-btn:hover{text-decoration:underline}
+.filters-close{display:none;width:36px;height:36px;border-radius:50%;background:var(--paper2);font-size:.95rem;place-items:center;flex:none}
+.filters-close:hover{background:#d64545;color:#fff}
 .f-group{padding:1.1rem 0;border-top:1px dashed var(--line)}
 .f-group h4{font-size:.92rem;margin-bottom:.8rem;color:var(--ink)}
 .chip-col{display:grid;gap:.45rem}
@@ -230,7 +232,7 @@ h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
 .results-count{color:var(--muted);font-size:.9rem;margin-bottom:1.2rem;font-weight:600}
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;perspective:1200px}
 .products-grid.list{grid-template-columns:1fr}
-.p-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .35s,border-color .35s;transform-style:preserve-3d;will-change:transform;position:relative;display:flex;flex-direction:column;animation:cardIn .5s both}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .35s,border-color .35s;transform-style:preserve-3d;will-change:transform;position:relative;display:flex;flex-direction:column;animation:cardIn .5s backwards}
 @keyframes cardIn{from{opacity:0;transform:translateY(24px)}}
 .p-card:hover{box-shadow:var(--shadow);border-color:var(--gold)}
 .p-pack{position:relative;height:210px;display:grid;place-items:center;overflow:hidden}
@@ -417,15 +419,18 @@ h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
   .hcard{width:190px;padding:1rem}
 }
 @media(max-width:860px){
-  .nav-links{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,80vw);background:#fff;flex-direction:column;padding:6rem 2rem 2rem;gap:1.2rem;transform:translateX(105%);transition:transform .4s;box-shadow:var(--shadow);z-index:960}
-  [dir="rtl"] .nav-links{transform:translateX(-105%)}
+  .nav-links{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,80vw);background:#fff;flex-direction:column;padding:6rem 2rem 2rem;gap:1.2rem;transform:translateX(-105%);transition:transform .4s;box-shadow:var(--shadow);z-index:960}
+  [dir="rtl"] .nav-links{transform:translateX(105%)}
+  /* backdrop-filter on the header would trap the fixed menu inside the header box */
+  #navbar{backdrop-filter:none;background:var(--paper)}
   .nav-links.open{transform:none}
   .burger{display:grid}
   .cat-layout{grid-template-columns:1fr}
-  .filters{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(320px,86vw);z-index:985;overflow-y:auto;transform:translateX(-105%);transition:transform .4s;border-radius:0}
-  [dir="ltr"] .filters{transform:translateX(105%)}
+  .filters{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(320px,86vw);z-index:985;overflow-y:auto;transform:translateX(105%);transition:transform .4s;border-radius:0}
+  [dir="ltr"] .filters{transform:translateX(-105%)}
   .filters.open{transform:none}
   .filters-toggle{display:inline-flex}
+  .filters-close{display:grid}
   .about-in,.contact-in{grid-template-columns:1fr}
   .about-img img{height:340px}
   .testi-grid{grid-template-columns:1fr}
@@ -444,6 +449,7 @@ h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
   .hero-stats{gap:1.3rem}
   .hcard{width:160px}
   .hcard:nth-child(2){inset-inline-end:-6px}
+  .hcard:nth-child(3),.hcard:nth-child(4){display:none}
   .wa-tip{display:none}
 }
 @media(prefers-reduced-motion:reduce){

@@ -534,6 +534,7 @@ function applyLang() {
   $$('[data-i18n]').forEach(el => { const v = L[el.dataset.i18n]; if (typeof v === 'string') el.innerHTML = v; });
   $$('[data-i18n-ph]').forEach(el => { const v = L[el.dataset.i18nPh]; if (typeof v === 'string') el.placeholder = v; });
   $('#langBtn').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+  $$('.wa-link').forEach(a => a.href = waLink(t('wa_generic')));
   renderFilters(); renderProducts(); renderCart(); renderInsta();
 }
 $('#langBtn').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; applyLang(); };
@@ -563,7 +564,8 @@ function init() {
   $('#stockOnly').addEventListener('change', e => { state.stockOnly = e.target.checked; renderProducts(); });
   $('#clearFilters').onclick = resetFilters;
   $('#emptyReset').onclick = resetFilters;
-  $('#filtersToggle').onclick = () => { $('#filters').classList.toggle('open'); $('#drawerOverlay').classList.add('open'); };
+  $('#filtersToggle').onclick = () => { $('#filters').classList.add('open'); $('#drawerOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; };
+  $('#filtersClose').onclick = () => { $('#filters').classList.remove('open'); $('#drawerOverlay').classList.remove('open'); document.body.style.overflow = ''; };
 
   // seasonal CTA
   $$('[data-filter-season]').forEach(a => a.addEventListener('click', () => { state.seasonalOnly = true; renderProducts(); }));
