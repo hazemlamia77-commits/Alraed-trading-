@@ -516,18 +516,23 @@ const countIO = new IntersectionObserver(entries => {
 /* ---------------- Parallax ---------------- */
 function initParallax() {
   const hero = $('.hero');
-  hero.addEventListener('mousemove', e => {
-    const cx = (e.clientX / innerWidth - .5), cy = (e.clientY / innerHeight - .5);
-    hero.querySelectorAll('[data-depth]').forEach(el => {
-      const d = +el.dataset.depth;
-      el.style.translate = `${-cx * d}px ${-cy * d}px`;
+  if (hero) {
+    hero.addEventListener('mousemove', e => {
+      const cx = (e.clientX / innerWidth - .5), cy = (e.clientY / innerHeight - .5);
+      hero.querySelectorAll('[data-depth]').forEach(el => {
+        const d = +el.dataset.depth;
+        el.style.translate = `${-cx * d}px ${-cy * d}px`;
+      });
     });
-  });
+  }
   const seasonBg = $('.season-bg');
-  addEventListener('scroll', () => {
-    const r = $('.season').getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) seasonBg.style.transform = `translateY(${(r.top) * .12}px)`;
-  }, { passive: true });
+  const season = $('.season');
+  if (seasonBg && season) {
+    addEventListener('scroll', () => {
+      const r = season.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) seasonBg.style.transform = `translateY(${r.top * .12}px)`;
+    }, { passive: true });
+  }
 }
 
 /* ---------------- Magnetic buttons ---------------- */
